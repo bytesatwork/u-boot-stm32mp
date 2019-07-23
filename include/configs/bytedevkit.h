@@ -1,0 +1,114 @@
+/* SPDX-License-Identifier: GPL-2.0+ OR BSD-3-Clause */
+/*
+ * Copyright (c) 2019 bytes at work AG. All rights reserved.
+ *
+ * based on stm32mp1.h:
+ * Copyright (C) 2018, STMicroelectronics - All Rights Reserved
+ *
+ * Configuration settings for the STM32MP15x CPU
+ */
+
+#ifndef __CONFIG_H
+#define __CONFIG_H
+#include <linux/sizes.h>
+#include <asm/arch/stm32.h>
+
+/*
+ * Number of clock ticks in 1 sec
+ */
+#define CONFIG_SYS_HZ				1000
+
+#ifdef CONFIG_ARMV7_PSCI
+/* PSCI support */
+#define CONFIG_ARMV7_SECURE_BASE		STM32_SYSRAM_BASE
+#define CONFIG_ARMV7_SECURE_MAX_SIZE		STM32_SYSRAM_SIZE
+#endif
+
+/*
+ * Configuration of the external SRAM memory used by U-Boot
+ */
+#define CONFIG_SYS_SDRAM_BASE			STM32_DDR_BASE
+
+/*
+ * For booting Linux, use the first 256 MB of memory, since this is
+ * the maximum mapped by the Linux kernel during initialization.
+ */
+#define CONFIG_SYS_BOOTMAPSZ		SZ_256M
+
+/* SPL support */
+#ifdef CONFIG_SPL
+/* BOOTROM load address */
+#define CONFIG_SPL_TEXT_BASE		0x2FFC2500
+/* SPL use DDR */
+#define CONFIG_SPL_BSS_START_ADDR	0xC0200000
+#define CONFIG_SPL_BSS_MAX_SIZE		0x00100000
+#define CONFIG_SYS_SPL_MALLOC_START	0xC0300000
+#define CONFIG_SYS_SPL_MALLOC_SIZE	0x00100000
+
+/* limit SYSRAM usage to first 128 KB */
+#define CONFIG_SPL_MAX_SIZE		0x00020000
+#define CONFIG_SPL_STACK		(STM32_SYSRAM_BASE + \
+					 STM32_SYSRAM_SIZE)
+#endif /* #ifdef CONFIG_SPL */
+
+/* MMC SD */
+#define CONFIG_SYS_MMC_MAX_DEVICE	3
+
+#define CONFIG_SYS_MAX_FLASH_BANKS	1
+
+#define CONFIG_BOOTCOMMAND \
+	"run select_dtb; " \
+	"mmc rescan; " \
+	"run mmc_boot; " \
+
+#define MMC_BOOT_CMD \
+	"mmc_boot=load mmc ${mmc_dev} ${fdt_addr_r} ${dtbfile} || exit; " \
+	"load mmc ${mmc_dev} ${kernel_addr_r} ${kernelfile} || exit; " \
+	"run mmc_args; " \
+	"bootm ${kernel_addr_r} - ${fdt_addr_r};\0"
+
+/*
+ * memory layout for 32M uncompressed/compressed kernel,
+ * 1M fdt, 1M script, 1M pxe and 1M for splashimage
+ * and the ramdisk at the end.
+ */
+#define CONFIG_EXTRA_ENV_SETTINGS \
+	"mmc_dev=0:7\0" \
+	"mmc_root=/dev/mmcblk0p7\0" \
+	"kernelfile=/boot/uImage\0" \
+	"stdin=serial\0" \
+	"stdout=serial\0" \
+	"stderr=serial\0" \
+	"bootdelay=1\0" \
+	"spl_file=u-boot-spl.stm32\0" \
+	"uboot_file=u-boot.img\0" \
+	"uboot_offset=0x80000\0" \
+	"loadaddr=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+	"spl_uboot_size=0x280000\0" \
+	"kernel_addr_r=0xc2000000\0" \
+	"fdt_addr_r=0xc4000000\0" \
+	"scriptaddr=0xc4100000\0" \
+	"pxefile_addr_r=0xc4200000\0" \
+	"splashimage=0xc4300000\0"  \
+	"ramdisk_addr_r=0xc4400000\0" \
+	"bootlimit=0\0" \
+	"console=ttySTM0,115200\0" \
+	"default_args=rootwait rw vt.global_cursor_default=0 consoleblank=0\0" \
+	"mmc_args=setenv bootargs ${default_args} console=${console} " \
+		"root=${mmc_root} ${bootargs_append}; \0" \
+	"select_dtb=if hwid check; " \
+		"then " \
+			"setenv dtbfile \"" \
+			"/boot/stm32mp157c-bytedevkit-" \
+			"v${board_major}-${board_minor}.dtb\"; " \
+		"else " \
+			"setenv dtbfile " \
+			"\"/boot/stm32mp157c-bytedevkit-v1-1.dtb\";" \
+		"fi;\0" \
+	MMC_BOOT_CMD
+
+#define BAW_CONFIG_BUILTIN_PCB    M5_PCB_REV_1_2
+#define BAW_CONFIG_BUILTIN_RAM    M5_RAM_K4B4G1646DBIK0
+#define BAW_CONFIG_BUILTIN_FLASH  EMMC_8GB
+
+#endif /* __CONFIG_H */

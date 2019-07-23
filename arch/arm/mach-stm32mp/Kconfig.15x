@@ -25,6 +25,27 @@ config TARGET_ST_STM32MP15X
 		Evalulation board (EV1) or Discovery board (DK1 and DK2).
 		The difference between board are managed with devicetree
 
+config TARGET_BYTEDEVKIT
+	bool "bytesatwork byteDEVKIT"
+	select ARCH_SUPPORT_PSCI
+	select BINMAN
+	select CPU_V7A
+	select CPU_V7_HAS_NONSEC
+	select CPU_V7_HAS_VIRT
+	select OF_BOARD_SETUP
+	select PINCTRL_STM32
+	select STM32_RCC
+	select STM32_RESET
+	select STM32_SERIAL
+	select SUPPORT_SPL
+	select SYS_ARCH_TIMER
+	imply CMD_NVEDIT_INFO
+	help
+		Target the bytesatwork bytedevkit with SOC STM32MP157. Support
+		Development Kits version 1.1 and 1.3. The difference between
+		boards are managed with baw-config and content of the EEPROM on
+		the devkit.
+
 config TARGET_DH_STM32MP1_PDK2
 	bool "DH STM32MP1 PDK2"
 	help
