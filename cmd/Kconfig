@@ -137,6 +137,14 @@ config CMD_CPU
 	  internal name) and clock frequency. Other information may be
 	  available depending on the CPU driver.
 
+config CMD_CPUINFO
+	bool "cpuinfo"
+	help
+	  Print information about the CPU. This information is useful for
+	  production to identify which CPU module is being produced and write
+	  the correct information in the EEPROM.
+
+
 config CMD_LICENSE
 	bool "license"
 	select BUILD_BIN2C
