@@ -135,4 +135,8 @@
 		"sf write ${loadaddr} ${uboot_offset} ${filesize};\0" \
 	MMC_BOOT_CMD
 
+#define BAW_CONFIG_BUILTIN_PCB    M5_PCB_REV_1_2
+#define BAW_CONFIG_BUILTIN_RAM    M5_RAM_K4B4G1646DBIK0
+#define BAW_CONFIG_BUILTIN_FLASH  EMMC_8GB
+
 #endif /* __CONFIG_H */

@@ -7,3 +7,4 @@
 #
 obj-y += stm32mp1.o
 obj-$(CONFIG_CMD_HWID) += hwid.o
+obj-y += ../baw_config/
