@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Copyright : STMicroelectronics 2018
+ */
+
+#include <dt-bindings/clock/stm32mp1-clksrc.h>
+#include "stm32mp15-u-boot.dtsi"
+
+#if defined(CONFIG_BYTEENGINE_STM32MP1_RAM_512)
+#include "stm32mp15-ddr3-1x4Gb-1066-binG.dtsi"
+#elif defined(CONFIG_BYTEENGINE_STM32MP1_RAM_1024)
+#include "stm32mp15-ddr3-1x8Gb-1066-binG.dtsi"
+#else
+#error No RAM configuration for byteengine defined!
+#endif
+
+/ {
+	aliases {
+		i2c1 = &i2c2;
+		i2c3 = &i2c4;
+		mmc0 = &sdmmc1;
+		spi0 = &qspi;
+	};
+
+	reserved-memory {
+		u-boot,dm-spl;
+
+		optee@de000000 {
+			u-boot,dm-spl;
+		};
+	};
+};
+
+&uart4_pins {
+	u-boot,dm-pre-reloc;
+	pins1 {
+		u-boot,dm-pre-reloc;
+	};
+	pins2 {
+		u-boot,dm-pre-reloc;
+	};
+};
+
+&uart4 {
+	u-boot,dm-pre-reloc;
+};
