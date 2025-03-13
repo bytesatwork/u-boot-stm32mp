@@ -13,6 +13,13 @@ config TARGET_ST_STM32MP25X
 		managed by board/st/stm32mp2
 		The difference between board are managed with devicetree
 
+config TARGET_STM32MP2_BYTEDEVKIT
+	bool "bytesatwork STM32MP2 byteDEVKIT"
+	imply BOOTSTAGE
+	imply CMD_BOOTSTAGE
+	help
+		Targets the bytesatwork byteDEVKIT with byteENGINE STM32MP257.
+
 endchoice
 
 config TEXT_BASE

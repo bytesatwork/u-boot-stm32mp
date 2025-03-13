@@ -248,7 +248,7 @@ F:	doc/README.bcm7xxx
 F:	drivers/mmc/bcmstb_sdhci.c
 F:	drivers/spi/bcmstb_spi.c
 
-ARM BYTESATWORK BYTEDEVKIT STM32MP1
+ARM BYTESATWORK BYTEDEVKIT STM32MP1/STM32MP2
 M:	Simone Schwizer <simone.schwizer@bytesatwork.ch>
 S:	Maintained
 W:	https://www.bytesatwork.io/
@@ -259,11 +259,17 @@ F:	arch/arm/dts/stm32mp157c-bytedevkit-v1-3-u-boot.dtsi
 F:	arch/arm/dts/stm32mp157c-bytedevkit-v1-3.dts
 F:	arch/arm/dts/stm32mp157c-bytedevkit.dtsi
 F:	arch/arm/dts/stm32mp157c-byteengine.dtsi
+F:	arch/arm/dts/stm32mp257f-bytedevkit-ca35tdcid-resmem.dtsi
+F:	arch/arm/dts/stm32mp257f-bytedevkit-u-boot.dtsi
+F:	arch/arm/dts/stm32mp257f-bytedevkit.dts
 F:	board/bytesatwork/bytedevkit_stm32mp1/
+F:	board/bytesatwork/bytedevkit_stm32mp2/
 F:	cmd/cpuinfo.c
 F:	configs/stm32mp157_bytedevkit_1g_defconfig
 F:	configs/stm32mp157_bytedevkit_defconfig
+F:	configs/stm32mp257_bytedevkit_defconfig
 F:	include/configs/stm32mp1_bytedevkit.h
+F:	include/configs/stm32mp2_bytedevkit.h
 
 ARM CORTINA ACCESS CAxxxx
 M:	Alex Nemirovsky <alex.nemirovsky@cortina-access.com>
