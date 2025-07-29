@@ -248,6 +248,13 @@ F:	doc/README.bcm7xxx
 F:	drivers/mmc/bcmstb_sdhci.c
 F:	drivers/spi/bcmstb_spi.c
 
+ARM BYTESATWORK BYTEDEVKIT STM32MP1
+M:	Simone Schwizer <simone.schwizer@bytesatwork.ch>
+S:	Maintained
+W:	https://www.bytesatwork.io/
+T:	git https://github.com/bytesatwork/u-boot-stm32mp
+F:	.github/workflows/checkpatch.yml
+
 ARM CORTINA ACCESS CAxxxx
 M:	Alex Nemirovsky <alex.nemirovsky@cortina-access.com>
 S:	Supported
