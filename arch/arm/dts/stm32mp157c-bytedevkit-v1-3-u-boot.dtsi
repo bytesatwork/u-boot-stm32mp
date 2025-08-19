@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Copyright (C) 2025 bytesatwork AG - https://www.bytesatwork.io
+ * Copyright (C) 2018 STMicroelectronics - All Rights Reserved
+ */
+
+#include "stm32mp15-scmi-u-boot.dtsi"
+
+#include <dt-bindings/clock/stm32mp1-clksrc.h>
+
+/ {
+	aliases {
+		i2c1 = &i2c2;
+		i2c3 = &i2c4;
+		mmc0 = &sdmmc1;
+		spi0 = &qspi;
+	};
+};
+
+&uart4_pins {
+	bootph-all;
+	pins1 {
+		bootph-all;
+	};
+	pins2 {
+		bootph-all;
+	};
+};
+
+&uart4 {
+	bootph-all;
+};
