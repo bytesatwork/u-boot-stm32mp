@@ -23,6 +23,15 @@ config TARGET_ST_STM32MP15X
 		Evalulation board (EV1) or Discovery board (DK1 and DK2).
 		The difference between board are managed with devicetree
 
+config TARGET_STM32MP1_BYTEDEVKIT
+	bool "bytesatwork byteDEVKIT"
+	select OF_BOARD_SETUP
+	select STM32_RESET
+	help
+		Targets the bytesatwork byteDEVKIT with byteENGINE STM32MP157.
+		The difference between board and modul revisions are managed
+		with EEPROMs on byteDEVKIT and byteENGINE.
+
 config TARGET_DH_STM32MP1_PDK2
 	bool "DH STM32MP1 PDK2"
 	help
