@@ -7,3 +7,4 @@
 # Copyright (C) 2023, STMicroelectronics - All Rights Reserved
 #
 obj-y += stm32mp2-bytedevkit.o
+obj-y += ../baw_config/

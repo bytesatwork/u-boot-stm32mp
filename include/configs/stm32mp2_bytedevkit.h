@@ -46,4 +46,8 @@
 		"root=${mmc_root} quiet ${bootargs_append}; \0" \
 	MMC_BOOT_CMD
 
+#define BAW_CONFIG_BUILTIN_PCB		M10_PCB_REV_0_1
+#define BAW_CONFIG_BUILTIN_RAM		M10_RAM_MT53D512M16D1DS_046
+#define BAW_CONFIG_BUILTIN_FLASH	EMMC_128GB
+
 #endif
