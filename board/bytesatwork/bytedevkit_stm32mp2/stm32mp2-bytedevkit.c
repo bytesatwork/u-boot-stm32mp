@@ -568,6 +568,18 @@ int board_late_init(void)
 		}
 	}
 
+	switch (get_cpu_type()) {
+	case CPU_STM32MP253Fxx:
+		env_set("dtbfile", "/boot/stm32mp253f-bytedevkit.dtb");
+		break;
+	case CPU_STM32MP257Fxx:
+		env_set("dtbfile", "/boot/stm32mp257f-bytedevkit.dtb");
+		break;
+	default:
+		env_set("dtbfile", "/boot/stm32mp257f-bytedevkit.dtb");
+		break;
+	}
+
 	return 0;
 }
 

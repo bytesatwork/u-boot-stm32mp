@@ -29,7 +29,6 @@
 	"mmc_dev=0:7\0" \
 	"mmc_root=/dev/mmcblk0p7\0" \
 	"kernelfile=/boot/Image\0" \
-	"dtbfile=/boot/"  __stringify(CONFIG_DEFAULT_DEVICE_TREE) ".dtb\0" \
 	"stdin=serial\0" \
 	"stdout=serial\0" \
 	"stderr=serial\0" \
