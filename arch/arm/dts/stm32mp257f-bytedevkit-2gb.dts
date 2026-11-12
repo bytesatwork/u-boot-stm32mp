@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-3-Clause)
+/*
+ * Copyright (C) 2026 bytesatwork AG - https://www.bytesatwork.io
+ *
+ */
+
+#define BYTEENGINE_RAM_2GB
+#include "stm32mp257f-bytedevkit.dtsi"

@@ -180,7 +180,11 @@
 		linux,cma {
 			compatible = "shared-dma-pool";
 			reusable;
+#ifdef BYTEENGINE_RAM_2GB
+			alloc-ranges = <0 0x80000000 0 0x80000000>;
+#else
 			alloc-ranges = <0 0x80000000 0 0x40000000>;
+#endif
 			size = <0x0 0x4000000>;
 			alignment = <0x0 0x2000>;
 			linux,cma-default;
